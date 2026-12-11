@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Restores the MusicBrainz backup into the running dev transactor's storage.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source bin/versions
+root="$(pwd)"
+cd "vendor/datomic-pro-$DATOMIC_VERSION"
+bin/datomic restore-db "file://$root/vendor/mbrainz-backup/mbrainz-1968-1973" "$DB_URI"

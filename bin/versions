@@ -1,0 +1,3 @@
+DATOMIC_VERSION=1.0.7745
+MBRAINZ_BACKUP=datomic-mbrainz-1968-1973-backup-2017-07-20
+DB_URI=datomic:dev://localhost:4334/mbrainz

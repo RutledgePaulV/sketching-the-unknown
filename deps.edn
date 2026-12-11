@@ -1,0 +1,18 @@
+{:paths   ["src" "resources"]
+ :deps    {org.clojure/clojure                       {:mvn/version "1.12.8"}
+           com.datomic/peer                          {:mvn/version "1.0.7745"}
+           com.google.guava/guava                    {:mvn/version "33.7.2-jre"}
+           org.clojure/data.json                     {:mvn/version "2.5.2"}
+           ring/ring-core                            {:mvn/version "1.15.6"}
+           ring/ring-jetty-adapter                   {:mvn/version "1.15.6"}}
+ :aliases {;; The transactor runs :sketch/transact from this source, with the Guava it ships.
+           :transactor     {:replace-deps  {}
+                            :replace-paths ["src"]}
+           :mbrainz        {:exec-fn sketching.databases/mbrainz}
+           :delete-mbrainz {:exec-fn sketching.databases/delete-mbrainz}
+           :aws            {:exec-fn sketching.databases/aws}
+           :unsketched     {:exec-fn sketching.databases/unsketched}
+           ;; Writes resources/aws/account.edn from the generator in dev/.
+           :generate       {:extra-paths ["dev"]
+                            :exec-fn     sketching.aws.account/write!}
+           :serve          {:exec-fn sketching.server/run}}}

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Downloads Datomic Pro and the MusicBrainz 1968–1973 backup into vendor/.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source bin/versions
+mkdir -p vendor && cd vendor
+
+# Downloads $1 to $2. A transfer that stalls for 15 seconds is dropped and resumed.
+download() {
+  local url="$1" file="$2"
+  [ ! -f "$file" ] || return 0
+  echo "Downloading $file"
+  for _ in {1..10}; do
+    if curl -f --progress-bar --connect-timeout 15 --speed-limit 1024 --speed-time 15 \
+         -C - -o "$file.part" "$url"; then
+      mv "$file.part" "$file"
+      return
+    fi
+    echo "Resuming $file"
+    sleep 2
+  done
+  echo "Could not download $url" >&2
+  exit 1
+}
+
+# Each archive unpacks beside its final directory, which appears once it is complete.
+if [ ! -d "datomic-pro-$DATOMIC_VERSION" ]; then
+  download "https://datomic-pro-downloads.s3.amazonaws.com/$DATOMIC_VERSION/datomic-pro-$DATOMIC_VERSION.zip" \
+           "datomic-pro-$DATOMIC_VERSION.zip"
+  rm -rf unpacking && mkdir unpacking
+  unzip -q "datomic-pro-$DATOMIC_VERSION.zip" -d unpacking
+  mv "unpacking/datomic-pro-$DATOMIC_VERSION" . && rmdir unpacking
+fi
+if [ ! -d mbrainz-backup ]; then
+  download "https://s3.amazonaws.com/mbrainz/$MBRAINZ_BACKUP.tar" "$MBRAINZ_BACKUP.tar"
+  rm -rf unpacking && mkdir unpacking
+  tar -xf "$MBRAINZ_BACKUP.tar" -C unpacking
+  mv unpacking mbrainz-backup
+fi

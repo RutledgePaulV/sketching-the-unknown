@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Replaces the database with a fresh restore of the backup and sketches it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+clojure -X:delete-mbrainz
+bin/restore
+clojure -X:mbrainz

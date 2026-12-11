@@ -1,0 +1,10 @@
+/vendor/
+/data/
+/log/
+.cpcache/
+.nrepl-port
+.idea/
+*.iml
+.clj-kondo/
+.lsp/
+

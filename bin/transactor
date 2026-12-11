@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs the dev transactor with this repo's source on its classpath, so the
+# :sketch/transact database function can load it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source bin/versions
+root="$(pwd)"
+mkdir -p data log
+sed "s|@ROOT@|$root|g" config/transactor.properties > data/transactor.properties
+export DATOMIC_EXT_CLASSPATH="$(clojure -Spath -A:transactor | tr ':' '\n' | sed "s|^src$|$root/src|" | grep -v '/org/clojure/' | paste -sd: -)"
+cd "vendor/datomic-pro-$DATOMIC_VERSION"
+exec bin/transactor "$root/data/transactor.properties"

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketching the Unknown</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.js"></script>
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<header>
+  <h1><a href="/">Sketching the Unknown</a></h1>
+  <select id="database" title="Database"></select>
+  <span class="muted" id="basis"></span>
+  <nav>
+    <button data-tab="schema" class="active">Implicit schema</button>
+    <button data-tab="explore">Explore</button>
+    <button data-tab="algebra">Set algebra</button>
+  </nav>
+</header>
+
+<main>
+  <section id="schema" class="active">
+    <div class="canvas">
+      <div class="toolbar">
+        <label><input type="checkbox" id="schema-refs" checked> <b>→ refs</b></label>
+        <label><input type="checkbox" id="schema-values" checked> <b>= shared values</b></label>
+        <label>at least <input type="range" id="schema-share" min="0" max="100" step="5" value="20">
+          <span id="schema-share-out">20%</span> of the smaller value set</label>
+        <label>one side holds each value on at most <input type="range" id="schema-per-value" min="0" max="7" value="2">
+          <span id="schema-per-value-out">10</span> entities</label>
+        <label>types matching <input id="schema-match" placeholder="iam, instance…"></label>
+      </div>
+      <div class="graph">
+        <div id="schema-graph"></div>
+        <div id="schema-tip" hidden></div>
+      </div>
+    </div>
+    <aside id="schema-side"></aside>
+  </section>
+
+  <section id="explore">
+    <div class="canvas">
+      <div class="toolbar">
+        <form class="row" id="search">
+          <input id="search-term" placeholder="John Lennon, an IP, a uuid or an entity id">
+          <button class="primary">Search</button>
+        </form>
+        <span id="explore-summary"></span>
+      </div>
+      <div class="toolbar">
+        <span><b>∋</b> holds the term</span>
+        <span><b>←</b> refers to it</span>
+        <span><b>→</b> it refers to</span>
+        <span><b>=</b> shares a value</span>
+        <label>shared values held by at most <input type="range" id="explore-max-matches" min="0" max="7">
+          <span id="explore-max-matches-out"></span> other entities</label>
+        <span class="muted">Click an entity to add its neighbors; double-click it for its JSON.</span>
+      </div>
+      <div class="graph"><div id="explore-graph"></div><div id="explore-edge" hidden></div></div>
+    </div>
+  </section>
+
+  <section id="algebra">
+    <div class="page">
+      <h2>Set algebra on sketches</h2>
+      <div class="row">A <select id="algebra-a"></select><select id="algebra-a-side"><option>entities</option><option>values</option></select></div>
+      <div class="row">B <select id="algebra-b"></select><select id="algebra-b-side"><option>entities</option><option>values</option></select></div>
+      <div class="row"><button class="primary" id="algebra-compare">Compare</button></div>
+      <div id="algebra-results"></div>
+    </div>
+  </section>
+</main>
+
+<div id="json" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="json-title"></b><button class="small" data-close>Close</button></div>
+    <div id="json-matches"></div>
+    <pre id="json-body"></pre>
+  </div>
+</div>
+</body>
+</html>
